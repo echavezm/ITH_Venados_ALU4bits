@@ -9,7 +9,6 @@ You can also include images in this folder and reference them in the markdown. E
 -->
 
 ## How it works
-
 Este proyecto implementa una **Unidad Aritmetico Logica (ALU) combinacional y modular** de 4/8 bits en Verilog HDL (`tt_um_alu_top`). La arquitectura ejecuta en paralelo cuatro operaciones aritmeticas y cuatro operaciones logicas sobre dos operandos de entrada de 4 bits (`A = ui_in[3:0]` y `B = ui_in[7:4]`), seleccionando la salida mediante un arbol jerarquico de multiplexores 2 a 1 (`mux_alu_8bit`):
 
 - **Modo Aritmetico (`M = uio_in[2] = 0`):**
@@ -25,11 +24,9 @@ Este proyecto implementa una **Unidad Aritmetico Logica (ALU) combinacional y mo
   - `S = 11`: Compuerta `NOR` bit a bit (`~(A | B)`).
 
 ## How to test
-
 1. Configure los operandos de entrada en los pines dedicados: `ui_in[3:0]` para el operando **A** y `ui_in[7:4]` para el operando **B**.
 2. Configure los pines bidireccionales inferiores (`uio_in[2:0]`) como entradas de control: `uio_in[2]` selecciona el modo (`0` = Aritmetica, `1` = Logica) y `uio_in[1:0]` selecciona la operacion (`00` a `11`).
 3. Lea el resultado de 8 bits en las salidas dedicadas `uo_out[7:0]` y las banderas de estado aritmetico en `uio_out[5:3]`.
 
 ## External hardware
-
 No se requiere hardware externo obligatorio. Opcionalmente se pueden conectar interruptores DIP en `ui_in[7:0]` y `uio_in[2:0]`, asi como LEDs indicadores en `uo_out[7:0]` y `uio_out[5:3]`.
